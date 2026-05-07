@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroCrumb | Discount Restaurants</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="restaurants.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="brand">ZeroCrumb</div>
+        <ul>
+            <li><a href="dashboard.html">🏠 Overview</a></li>
+            <li><a href="dashboard.html#pantry">📦 My Pantry</a></li>
+            <li><a href="dashboard.html#recipes">🥗 Recipes</a></li>
+            <li><a href="ngo.html">🏢 NGOs</a></li>
+            <li><a href="restaurants.html" class="active">🍽️ Restaurants</a></li>
+            <li><a href="marketplace.html">🔥 Marketplace</a></li>
+            <li><a href="logistics.html">📦 Logistics</a></li>
+            <li><a href="dashboard.html#donations">🤝 Donations</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header Section -->
+        <section class="section restaurant-header">
+            <div>
+                <h1>🍽️ Discount Restaurants</h1>
+                <p>Get amazing discounts on surplus food from nearby restaurants. Save money, reduce waste!</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-number" id="restaurant-count">0</span>
+                    <span class="stat-label">Nearby Restaurants</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-number" id="discount-count">0</span>
+                    <span class="stat-label">Active Discounts</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <section class="section">
+            <div class="search-filters">
+                <input type="text" id="restaurant-search" class="search-input" placeholder="Search by restaurant name or cuisine...">
+                <select id="cuisine-filter" class="filter-select">
+                    <option value="all">All Cuisines</option>
+                    <option value="indian">Indian</option>
+                    <option value="pizza">Pizza</option>
+                    <option value="chinese">Chinese</option>
+                    <option value="cafe">Cafe</option>
+                    <option value="bakery">Bakery</option>
+                </select>
+                <select id="sort-filter" class="filter-select">
+                    <option value="distance">Nearest First</option>
+                    <option value="discount">Highest Discount</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Main Grid -->
+        <div class="section-grid restaurant-grid">
+            <!-- Map -->
+            <div class="card map-container">
+                <h3>Restaurant Locations</h3>
+                <div id="restaurant-map" class="map-frame" style="height: 500px;"></div>
+            </div>
+
+            <!-- Restaurant Cards -->
+            <div>
+                <div id="restaurant-list" class="restaurant-list">
+                    <div class="loading-spinner">Loading restaurants...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash Deals Section -->
+        <section class="section">
+            <h2>⚡ Flash Deals</h2>
+            <div id="flash-deals" class="flash-deals-container">
+                <div class="loading-spinner">Loading deals...</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/restaurants.js"></script>
+</body>
+</html>

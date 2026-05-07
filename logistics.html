@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroCrumb | Logistics & Tracking</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="logistics.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="brand">ZeroCrumb</div>
+        <ul>
+            <li><a href="dashboard.html">🏠 Overview</a></li>
+            <li><a href="dashboard.html#pantry">📦 My Pantry</a></li>
+            <li><a href="dashboard.html#recipes">🥗 Recipes</a></li>
+            <li><a href="ngo.html">🏢 NGOs</a></li>
+            <li><a href="restaurants.html">🍽️ Restaurants</a></li>
+            <li><a href="marketplace.html">🔥 Marketplace</a></li>
+            <li><a href="logistics.html" class="active">📦 Logistics</a></li>
+            <li><a href="dashboard.html#donations">🤝 Donations</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header Section -->
+        <section class="section logistics-header">
+            <div>
+                <h1>📦 Delivery & Logistics</h1>
+                <p>Track your orders and deliveries in real-time</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-number" id="active-orders">0</span>
+                    <span class="stat-label">Active Orders</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-number" id="completed-orders">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs -->
+        <section class="section">
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab('active')">🔄 Active Orders</button>
+                <button class="tab-btn" onclick="switchTab('completed')">✅ Completed</button>
+                <button class="tab-btn" onclick="switchTab('history')">📋 History</button>
+            </div>
+        </section>
+
+        <!-- Active Orders Tab -->
+        <section id="active-tab" class="section tab-content active-tab">
+            <h2>Active Orders</h2>
+            <div id="active-orders-list" class="orders-list">
+                <div class="empty-state">
+                    <p>📭 No active orders</p>
+                    <p class="empty-state-desc">Your completed orders will appear here</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completed Orders Tab -->
+        <section id="completed-tab" class="section tab-content" style="display: none;">
+            <h2>Completed Orders</h2>
+            <div id="completed-orders-list" class="orders-list">
+                <div class="empty-state">
+                    <p>✅ No completed orders yet</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Tab -->
+        <section id="history-tab" class="section tab-content" style="display: none;">
+            <h2>Order History</h2>
+            <div id="history-orders-list" class="orders-list">
+                <div class="empty-state">
+                    <p>📜 No order history</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Order Section -->
+        <section class="section">
+            <h2>Create Test Order</h2>
+            <button class="primary-btn" onclick="createTestOrder()">🧪 Create Sample Order</button>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">Creates a test order to demonstrate the tracking system</p>
+        </section>
+    </main>
+</div>
+
+<script src="logistics.js"></script>
+</body>
+</html>

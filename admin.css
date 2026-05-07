@@ -1,0 +1,5 @@
+body.page{font-family:Poppins;background:linear-gradient(180deg,#071126,#041018);color:#e6f3ef}
+.container{display:flex;gap:20px;padding:16px}
+.left-panel{flex:2}.right-panel{width:320px}
+.card{background:rgba(255,255,255,0.03);backdrop-filter:blur(8px);padding:14px;border-radius:12px;margin-bottom:12px}
+.muted{color:#9fbfb1}

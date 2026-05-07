@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Impact Dashboard — ZeroCrumb</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="impact-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+<body class="page"><header class="page-header"><h1>Impact Dashboard</h1><p class="muted">Live impact metrics</p></header>
+<main class="container"><section class="left-panel">
+  <div class="card"><h3>Live Counters</h3><div id="counters" style="display:flex;gap:12px"></div></div>
+  <div class="card"><canvas id="impactChart" height="160"></canvas></div>
+</section>
+<aside class="right-panel"><div class="card"><h3>Recent Activity</h3><div id="feed"></div></div></aside></main>
+<script src="impact-dashboard.js"></script></body></html>

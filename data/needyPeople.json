@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Sunrise Shelter",
+    "type": "shelter",
+    "location": { "lat": 28.6170, "lng": 77.2100 },
+    "address": "12 Shelter Road, Delhi",
+    "contact": "+91-11-9999-1111",
+    "urgency": "High"
+  },
+  {
+    "id": 2,
+    "name": "Community Kitchen A",
+    "type": "community-kitchen",
+    "location": { "lat": 28.6085, "lng": 77.2230 },
+    "address": "45 Food Lane, Delhi",
+    "contact": "+91-11-9999-2222",
+    "urgency": "Medium"
+  },
+  {
+    "id": 3,
+    "name": "Orphanage Hope Home",
+    "type": "orphanage",
+    "location": { "lat": 28.6250, "lng": 77.2150 },
+    "address": "88 Hope Street, Delhi",
+    "contact": "+91-11-9999-3333",
+    "urgency": "Low"
+  }
+]

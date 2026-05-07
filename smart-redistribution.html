@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Redistribution — ZeroCrumb</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="smart-redistribution.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="page">
+  <header class="page-header">
+    <h1>Smart Redistribution</h1>
+    <p class="muted">AI-powered routing and NGO assignment for donations</p>
+  </header>
+
+  <main class="container">
+    <section class="left-panel">
+      <div id="map" class="map"></div>
+      <div id="aiBox" class="ai-box">Loading recommendations...</div>
+    </section>
+
+    <aside class="right-panel">
+      <div id="donationForm" class="card">
+        <h3>New Donation</h3>
+        <label>Item(s)</label>
+        <input id="items" placeholder="e.g. 3x sandwiches, 2L milk">
+        <label>Pickup available</label>
+        <select id="pickupAvailable"><option value="true">Yes</option><option value="false">No</option></select>
+        <button id="createDonation" class="btn primary">Create Donation</button>
+      </div>
+
+      <div id="ngoList" class="card">
+        <h3>Nearby NGOs</h3>
+        <div id="ngos"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="smart-redistribution.js"></script>
+</body>
+</html>

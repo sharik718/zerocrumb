@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroCrumb Recipes</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <nav class="sidebar">
+            <div class="brand">ZeroCrumb</div>
+            <ul>
+                <li><a href="../dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="recipes.html" class="active">🥗 Recipes</a></li>
+                <li><a href="donations.html">🤝 Donations</a></li>
+            </ul>
+        </nav>
+        <main class="main-content">
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Rescue Kitchen</h2>
+                        <p>Find recipes based on your pantry stock—from households to restaurant kitchens—and reduce waste creatively.</p>
+                    </div>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card ai-container">
+                        <h3>NutriBot</h3>
+                        <div id="recipe-chat" class="chat-box">
+                            <div class="bot-msg">Enter ingredients to get recipe ideas.</div>
+                        </div>
+                        <div class="chat-controls">
+                            <input type="text" id="recipe-input" placeholder="e.g. bread, eggs, tomato">
+                            <button id="recipe-button">Get Recipes</button>
+                        </div>
+                    </div>
+                    <div class="card suggestions-card">
+                        <h3>Recipe Matches</h3>
+                        <p>Recipes are suggested from your ingredients and saved in your pantry.</p>
+                        <ul id="recipe-results" class="suggestions-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/recipes.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('recipe-button');
+            const input = document.getElementById('recipe-input');
+            const chatBox = document.getElementById('recipe-chat');
+            const results = document.getElementById('recipe-results');
+
+            button.addEventListener('click', () => {
+                const text = input.value.trim();
+                const response = getRecipeResponse(text);
+                chatBox.innerHTML += `<div class="user-msg">${text}</div><div class="bot-msg">${response}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+                const pantryIngredients = getPantryItems().map(item => item.name);
+                renderRecipeList('#recipe-results', pantryIngredients);
+            });
+
+            renderRecipeList('#recipe-results', getPantryItems().map(item => item.name));
+        });
+    </script>
+</body>
+</html>

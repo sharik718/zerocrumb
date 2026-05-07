@@ -1,0 +1,17 @@
+{
+  "name": "zerocrumb",
+  "version": "2.0.0",
+  "description": "ZeroCrumb - Smart Food Waste Reduction Platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "install-backend": "cd backend && npm install"
+  },
+  "keywords": ["food-waste", "sustainability", "ngos", "restaurants", "marketplace"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1"
+  },
+  "devDependencies": {}
+}

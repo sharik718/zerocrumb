@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroCrumb Donations</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <nav class="sidebar">
+            <div class="brand">ZeroCrumb</div>
+            <ul>
+                <li><a href="../dashboard.html">🏠 Dashboard</a></li>
+                <li><a href="recipes.html">🥗 Recipes</a></li>
+                <li><a href="donations.html" class="active">🤝 Donations</a></li>
+            </ul>
+        </nav>
+        <main class="main-content">
+            <section class="section">
+                <div class="section-header">
+                    <div>
+                        <h2>Food Donations</h2>
+                        <p>A platform for households, restaurants, and supermarkets to list surplus food and connect with NGOs and communities in need.</p>
+                    </div>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Register a Donation</h3>
+                        <form id="donation-form" class="donation-form">
+                            <label>Food name</label>
+                            <input type="text" id="donation-name" placeholder="e.g. Rice packets" required>
+                            <label>Quantity</label>
+                            <input type="text" id="donation-quantity" placeholder="e.g. 5 units" required>
+                            <label>Location</label>
+                            <input type="text" id="donation-location" placeholder="City or area" required>
+                            <button type="submit" class="secondary-btn">Add Donation</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3>Filter Donations</h3>
+                        <input type="text" id="filter-location" placeholder="Search by city or area">
+                        <div id="donation-list" class="donation-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/donations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initDonationsPage();
+        });
+    </script>
+</body>
+</html>

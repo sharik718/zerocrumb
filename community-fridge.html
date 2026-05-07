@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Community Fridge Network — ZeroCrumb</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="community-fridge.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="page">
+  <header class="page-header"><h1>Community Fridge Network</h1><p class="muted">Locate, contribute and monitor community fridges nearby</p></header>
+  <main class="container">
+    <section class="left-panel">
+      <div id="fridgeMap" class="map"></div>
+    </section>
+    <aside class="right-panel">
+      <div class="card">
+        <h3>Nearby Fridges</h3>
+        <div id="fridgeList"></div>
+      </div>
+      <div class="card">
+        <h3>Your Action</h3>
+        <button id="addToFridge" class="btn">Add Food to Nearest Fridge</button>
+        <button id="volunteerUpdate" class="btn">Volunteer: Update Fridge</button>
+      </div>
+    </aside>
+  </main>
+  <script src="community-fridge.js"></script>
+</body>
+</html>

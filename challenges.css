@@ -1,0 +1,6 @@
+body.page{font-family:Poppins;background:linear-gradient(180deg,#061017,#041018);color:#e6f3ef}
+.container{display:flex;gap:20px;padding:16px}
+.left-panel{flex:2}.right-panel{width:320px}
+.card{background:rgba(255,255,255,0.03);backdrop-filter:blur(8px);padding:14px;border-radius:12px;margin-bottom:12px}
+.challenge{padding:12px;border-radius:10px;margin-bottom:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+.muted{color:#9fbfb1}

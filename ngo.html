@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroCrumb | Find NGOs & Food Banks</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="ngo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="brand">ZeroCrumb</div>
+        <ul>
+            <li><a href="dashboard.html">🏠 Overview</a></li>
+            <li><a href="dashboard.html#pantry">📦 My Pantry</a></li>
+            <li><a href="dashboard.html#recipes">🥗 Recipes</a></li>
+            <li><a href="ngo.html" class="active">🏢 NGOs</a></li>
+            <li><a href="restaurants.html">🍽️ Restaurants</a></li>
+            <li><a href="marketplace.html">🔥 Marketplace</a></li>
+            <li><a href="logistics.html">📦 Logistics</a></li>
+            <li><a href="dashboard.html#donations">🤝 Donations</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header Section -->
+        <section class="section ngo-header">
+            <div>
+                <h1>🏢 Find NGOs & Food Banks</h1>
+                <p>Connect with nearby NGOs and food banks to donate surplus food and help those in need.</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-number" id="ngo-count">0</span>
+                    <span class="stat-label">NGOs Near You</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <section class="section">
+            <div class="search-filters">
+                <input type="text" id="ngo-search" class="search-input" placeholder="Search NGOs by name or location...">
+                <select id="ngo-filter" class="filter-select">
+                    <option value="all">All Types</option>
+                    <option value="food-bank">Food Banks</option>
+                    <option value="charity">Charity Organizations</option>
+                    <option value="community">Community Centers</option>
+                </select>
+                <button class="primary-btn" id="location-btn">📍 Use My Location</button>
+            </div>
+        </section>
+
+        <!-- Map and NGO Cards Container -->
+        <div class="section-grid ngo-grid">
+            <!-- Map -->
+            <div class="card map-container">
+                <h3>NGO Locations Map</h3>
+                <div id="ngo-map" class="map-frame" style="height: 500px;"></div>
+            </div>
+
+            <!-- NGO Cards -->
+            <div class="card ngo-cards-container">
+                <h3>Nearby NGOs</h3>
+                <div id="ngo-list" class="ngo-list">
+                    <div class="loading-spinner">Loading NGOs...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <section class="section how-it-works">
+            <h2>How to Donate</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Find NGO</h4>
+                    <p>Browse nearby NGOs and food banks on the map</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Check Details</h4>
+                    <p>View contact info, hours, and pickup availability</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Request Pickup</h4>
+                    <p>Schedule a food pickup from your location</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Make Impact</h4>
+                    <p>Track your donation and environmental impact</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/ngo.js"></script>
+</body>
+</html>
