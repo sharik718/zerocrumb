@@ -165,10 +165,14 @@ function getSampleMarketplaceData() {
  * Update dynamic price based on expiry
  */
 function updateDynamicPrice(listing) {
-    const timeLeft = listing.expiryTime - Date.now();
+    const expiry = new Date(listing.expiryTime);
+    const timeLeft = expiry - Date.now();
     const minutesLeft = timeLeft / (1000 * 60);
     
-    let discountMultiplier = listing.discount / 100;
+    // base price: seller's desired sellPrice if provided, otherwise originalPrice
+    const basePrice = (typeof listing.sellPrice === 'number' && listing.sellPrice > 0) ? listing.sellPrice : listing.originalPrice;
+
+    let discountMultiplier = (listing.discount || 0) / 100;
     
     // Increase discount as expiry approaches
     if (minutesLeft < 30) {
@@ -182,8 +186,11 @@ function updateDynamicPrice(listing) {
     }
     
     listing.currentDiscount = Math.floor(discountMultiplier * 100);
-    listing.currentPrice = Math.floor(listing.originalPrice * (1 - discountMultiplier));
-    listing.savings = listing.originalPrice - listing.currentPrice;
+    listing.currentPrice = Math.floor(basePrice * (1 - discountMultiplier));
+    listing.savings = Math.max(0, listing.originalPrice - listing.currentPrice);
+    // delivery charge = 10% of the discount amount (savings)
+    listing.delivery = Math.ceil(listing.savings * 0.10);
+    listing.totalPrice = listing.currentPrice + listing.delivery;
     listing.minutesLeft = Math.floor(minutesLeft);
 }
 
@@ -243,6 +250,8 @@ function displayListings() {
                         <div>
                             <div class="original-price">₹${listing.originalPrice}</div>
                             <div class="current-price">₹${listing.currentPrice}</div>
+                            <div class="delivery-charge">Delivery: ₹${listing.delivery}</div>
+                            <div class="total-price">Total: ₹${listing.totalPrice}</div>
                         </div>
                         <div class="discount-percentage">Save ₹${listing.savings}</div>
                     </div>
@@ -259,6 +268,90 @@ function displayListings() {
             </div>
         `;
     }).join('');
+}
+
+/**
+ * Handle Add Product form submission
+ */
+async function handleAddProduct() {
+    const name = document.getElementById('product-name').value.trim();
+    const emoji = document.getElementById('product-emoji').value.trim() || '🍱';
+    const category = document.getElementById('product-category').value;
+    const quantity = parseInt(document.getElementById('product-quantity').value || '1', 10);
+    const price = parseInt(document.getElementById('product-price').value || '0', 10);
+    const expiryDate = document.getElementById('product-expiry-date').value;
+    const expiryTime = document.getElementById('product-expiry-time').value || '23:59';
+    const vendor = document.getElementById('product-vendor').value.trim() || 'My Kitchen';
+    const description = document.getElementById('product-description').value.trim() || '';
+
+    if (!name || !expiryDate || !price) {
+        alert('Please provide a name, expiry date and price');
+        return;
+    }
+
+    // Build expiry timestamp
+    const expiryISO = new Date(`${expiryDate}T${expiryTime}`).toISOString();
+
+    // Calculate days until expiry
+    const daysLeft = (new Date(expiryISO) - Date.now()) / (1000 * 60 * 60 * 24);
+
+    // Default discount rules: larger discount when closer to expiry (within 4 days)
+    let baseDiscount = 0;
+    if (daysLeft <= 0) {
+        baseDiscount = 80; // already expired or same day - heavy discount
+    } else if (daysLeft <= 1) {
+        baseDiscount = 60;
+    } else if (daysLeft <= 2) {
+        baseDiscount = 45;
+    } else if (daysLeft <= 3) {
+        baseDiscount = 30;
+    } else if (daysLeft <= 4) {
+        baseDiscount = 20;
+    } else {
+        baseDiscount = 0;
+    }
+
+    const sellPriceInput = parseInt((document.getElementById('product-sell-price') || {}).value || '0', 10);
+
+    const listing = {
+        id: Date.now(),
+        name,
+        emoji,
+        category,
+        vendor,
+        description,
+        originalPrice: price,
+        sellPrice: sellPriceInput > 0 ? sellPriceInput : undefined,
+        quantity,
+        expiryTime: expiryISO,
+        discount: baseDiscount
+    };
+
+    // Optimistically add to local state for immediate feedback
+    updateDynamicPrice(listing);
+    marketplaceData.unshift(listing);
+    displayListings();
+    updateListingCounts();
+
+    // Try to persist to backend
+    try {
+        const origin = (typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol !== 'file:') ? window.location.origin : 'http://localhost:5000';
+        const res = await fetch(`${origin}/marketplace`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(listing)
+        });
+
+        if (!res.ok) {
+            console.warn('Failed to save listing to server');
+        }
+    } catch (e) {
+        console.warn('Could not reach backend to save listing', e);
+    }
+
+    // Reset form
+    document.getElementById('add-product-form').reset();
+    alert('✅ Product added to marketplace (visible immediately).');
 }
 
 /**
@@ -280,6 +373,8 @@ Vendor: ${listing.vendor}
 
 Original Price: ₹${listing.originalPrice}
 Your Price: ₹${listing.currentPrice}
+Delivery: ₹${listing.delivery}
+Total: ₹${listing.totalPrice}
 You Save: ₹${listing.savings}!
 
 Expires in: ${formatTimeRemaining(listing.minutesLeft)}
@@ -292,9 +387,10 @@ Expires in: ${formatTimeRemaining(listing.minutesLeft)}
             listingId: listingId,
             name: listing.name,
             vendor: listing.vendor,
-            price: listing.currentPrice,
+            price: listing.totalPrice,
             originalPrice: listing.originalPrice,
             savings: listing.savings,
+            delivery: listing.delivery,
             status: 'reserved',
             timestamp: new Date().toISOString(),
             pickupTime: new Date(Date.now() + 30 * 60000) // 30 mins from now
@@ -336,7 +432,7 @@ function toggleWishlist(listingId, event) {
             id: listing.id,
             name: listing.name,
             vendor: listing.vendor,
-            price: listing.currentPrice
+            price: listing.totalPrice || (listing.currentPrice + (listing.delivery || 0))
         });
     }
     
@@ -421,6 +517,10 @@ function setupEventListeners() {
         displayListings();
         updateListingCounts();
     }, 60000);
+
+    // Add product form handler (if present)
+    const addBtn = document.getElementById('add-product-btn');
+    if (addBtn) addBtn.addEventListener('click', handleAddProduct);
 }
 
 /**
@@ -468,6 +568,8 @@ function displayFilteredListings(filtered) {
                         <div>
                             <div class="original-price">₹${listing.originalPrice}</div>
                             <div class="current-price">₹${listing.currentPrice}</div>
+                            <div class="delivery-charge">Delivery: ₹${listing.delivery}</div>
+                            <div class="total-price">Total: ₹${listing.totalPrice}</div>
                         </div>
                         <div class="discount-percentage">Save ₹${listing.savings}</div>
                     </div>

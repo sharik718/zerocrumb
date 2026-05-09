@@ -67,3 +67,55 @@ function renderRecipeList(selector, ingredients) {
 function suggestRecipesFromPantry() {
     renderRecipeList('#recipe-suggestions', getPantryItems().map(item => item.name));
 }
+
+// Leftovers management (save/remove leftover items for quick recipe suggestions)
+function getLeftovers() {
+    try { return JSON.parse(localStorage.getItem('leftovers') || '[]'); } catch (e) { return []; }
+}
+
+function saveLeftovers(arr) {
+    localStorage.setItem('leftovers', JSON.stringify(arr));
+}
+
+function addLeftover(name) {
+    if (!name || !name.trim()) return;
+    const items = getLeftovers();
+    items.push({ id: Date.now(), name: name.trim().toLowerCase() });
+    saveLeftovers(items);
+    renderLeftovers();
+    renderRecipeList('#recipe-suggestions', items.map(i=>i.name));
+}
+
+function deleteLeftover(id) {
+    const items = getLeftovers().filter(i => i.id !== id);
+    saveLeftovers(items);
+    renderLeftovers();
+    renderRecipeList('#recipe-suggestions', items.map(i=>i.name));
+}
+
+function renderLeftovers() {
+    const list = document.getElementById('leftover-list');
+    if (!list) return;
+    const items = getLeftovers();
+    if (!items.length) { list.innerHTML = '<li class="empty-state">No leftovers saved yet.</li>'; return; }
+    list.innerHTML = items.map(it => `
+        <li style="display:flex;justify-content:space-between;align-items:center;">
+            <span>${it.name}</span>
+            <div style="display:flex;gap:8px;">
+                <button class="secondary-btn" onclick="renderRecipeList('#recipe-suggestions', ['${it.name}'])">Suggest</button>
+                <button class="action-btn delete" onclick="deleteLeftover(${it.id})">Remove</button>
+            </div>
+        </li>
+    `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+    // bind leftover add button
+    const addBtn = document.getElementById('leftover-add');
+    const input = document.getElementById('leftover-name');
+    if (addBtn && input) {
+        addBtn.addEventListener('click', ()=>{ addLeftover(input.value); input.value=''; });
+        input.addEventListener('keypress', (e)=>{ if (e.key==='Enter'){ addLeftover(input.value); input.value=''; } });
+    }
+    renderLeftovers();
+});

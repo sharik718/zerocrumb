@@ -48,7 +48,7 @@ Please provide helpful advice on:
 Keep responses concise, actionable, and eco-friendly focused.
 `;
 
-        const response = await fetch("/chat", {
+        const response = await fetch("http://localhost:5000/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -78,7 +78,7 @@ Keep responses concise, actionable, and eco-friendly focused.
         // Display AI response
         chatBox.innerHTML += `
             <div class="bot-msg">
-                ${escapeHtml(data.reply)}
+                ${escapeHtml(data.reply || data.message || "no ai response")}
                 ${suggestions ? `<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.1); font-size: 0.9rem;">${suggestions}</div>` : ''}
             </div>
         `;

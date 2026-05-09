@@ -7,11 +7,29 @@
     "start": "cd backend && npm start",
     "install-backend": "cd backend && npm install"
   },
-  "keywords": ["food-waste", "sustainability", "ngos", "restaurants", "marketplace"],
+  "keywords": [
+    "food-waste",
+    "sustainability",
+    "ngos",
+    "restaurants",
+    "marketplace"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@google/generative-ai": "^0.24.1"
+    "@google/generative-ai": "^0.24.1",
+    "@zxing/browser": "^0.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
   },
-  "devDependencies": {}
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sharik718/zerocrumb.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sharik718/zerocrumb/issues"
+  },
+  "homepage": "https://github.com/sharik718/zerocrumb#readme"
 }

@@ -100,6 +100,43 @@
                 </div>
             </div>
         </section>
+
+        <!-- Add Your Product -->
+        <section class="section">
+            <h2>Add Your Kitchen Product</h2>
+            <p>List items from your kitchen for other users to purchase. Items close to expiry will show an automatic discount.</p>
+            <form id="add-product-form" class="add-product-form">
+                <div class="form-row">
+                    <input type="text" id="product-name" placeholder="Product name (eg. Dal, Paneer)" required>
+                    <input type="text" id="product-emoji" placeholder="Emoji (eg. 🫘, 🧀)" maxlength="2">
+                </div>
+                <div class="form-row">
+                    <select id="product-category">
+                        <option value="grocery">Grocery</option>
+                        <option value="dairy">Dairy & Eggs</option>
+                        <option value="prepared">Prepared Meals</option>
+                        <option value="produce">Fresh Produce</option>
+                        <option value="bakery">Bakery</option>
+                    </select>
+                    <input type="number" id="product-quantity" placeholder="Quantity" min="1" value="1">
+                </div>
+                <div class="form-row">
+                    <input type="number" id="product-price" placeholder="Original price (₹)" min="0" step="1" required>
+                    <input type="number" id="product-sell-price" placeholder="Sell price you want (₹) - optional" min="0" step="1">
+                    <input type="date" id="product-expiry-date" required>
+                    <input type="time" id="product-expiry-time">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="product-vendor" placeholder="Vendor / Your name (optional)">
+                </div>
+                <div class="form-row">
+                    <textarea id="product-description" placeholder="Short description (optional)"></textarea>
+                </div>
+                <div class="form-row">
+                    <button type="button" id="add-product-btn">➕ Add Product</button>
+                </div>
+            </form>
+        </section>
     </main>
 </div>
 

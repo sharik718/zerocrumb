@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZeroCrumb — Smart Discount & Food Rescue</title>
+  <link rel="stylesheet" href="smart-discount.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+  <nav class="topbar"><a class="brand" href="index.html">ZeroCrumb</a><div class="nav-links"><a href="smart-discount.html" class="active">Smart Discount</a><a href="ngo.html">NGOs</a><a href="donations.html">Donations</a></div></nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Smart Discount & Food Rescue</h1>
+      <p class="subtitle">Reduce waste, save money — buy near-expiry products and rescue leftover meals.</p>
+    </header>
+
+    <section class="grid">
+      <div class="col">
+        <div class="card">
+          <h3>Expiry Product Marketplace</h3>
+          <div class="controls">
+            <input id="search-input" placeholder="Search products or sellers" />
+            <select id="category-filter"><option value="all">All</option><option value="grocery">Grocery</option><option value="bakery">Bakery</option><option value="prepared">Prepared</option><option value="ghee">Ghee</option><option value="butter">Butter</option><option value="dal">Dal</option></select>
+            <select id="seller-filter"><option value="all">All Sellers</option><option value="shopkeeper">Shopkeeper</option><option value="wholesaler">Wholesaler</option><option value="supermarket">Supermarket</option><option value="vendor">Vendor</option></select>
+            <button id="new-listing-btn" class="primary">Create Listing</button>
+          </div>
+          <div id="marketplace-list" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Restaurant Leftover Food Rescue</h3>
+          <div class="controls">
+            <input id="rescue-search" placeholder="Search rescue offers" />
+            <button id="new-rescue-btn" class="primary">Add Rescue Offer</button>
+          </div>
+          <div id="rescue-list" class="list"></div>
+        </div>
+      </div>
+
+      <aside class="col-side">
+        <div class="card impact-card">
+          <h3>Impact</h3>
+          <div id="impact-stats" class="impact-stats">
+            <div class="stat"><div class="num" id="meals-saved">0</div><div class="label">Meals Saved</div></div>
+            <div class="stat"><div class="num" id="co2">0</div><div class="label">kg CO₂ Saved</div></div>
+            <div class="stat"><div class="num" id="money-saved">0</div><div class="label">Money Saved (₹)</div></div>
+          </div>
+        </div>
+
+        <div class="card map-card">
+          <h3>Nearby Offers</h3>
+          <div id="sd-map" class="map-frame"></div>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <!-- Listing modal (simple) -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/smart-discount.js"></script>
+</body>
+</html>

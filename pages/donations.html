@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ZeroCrumb Donations</title>
     <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -44,11 +45,29 @@
                         <input type="text" id="filter-location" placeholder="Search by city or area">
                         <div id="donation-list" class="donation-list"></div>
                     </div>
+                    <div class="card ngos-card">
+                        <h3>Nearby NGOs</h3>
+                        <div style="margin-bottom:8px">
+                            <button id="use-location" class="secondary-btn">Use my location</button>
+                            <button id="find-ngos" class="secondary-btn">Find NGOs</button>
+                        </div>
+                        <div id="ngo-list" class="ngo-list">
+                            <div class="loading">Loading NGOs…</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Map</h3>
+                        <div id="donation-map" class="map-frame" style="height:300px;border-radius:8px;overflow:hidden;margin-top:8px"></div>
+                    </div>
                 </div>
             </section>
         </main>
     </div>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/donations.js"></script>
     <script>

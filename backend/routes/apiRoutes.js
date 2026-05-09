@@ -7,6 +7,8 @@ const Restaurant = require('../models/Restaurant');
 const Donation = require('../models/Donation');
 const Volunteer = require('../models/Volunteer');
 const Pickup = require('../models/Pickup');
+const User = require('../models/User');
+const Verification = require('../models/Verification');
 
 // Create NGO
 router.post('/api/ngos', async (req, res) => {
@@ -97,6 +99,54 @@ router.get('/api/pickups', async (req, res) => {
   } catch (err) {
     console.error('List pickups error', err);
     res.status(500).json({ error: 'Failed to list pickups' });
+  }
+});
+
+// Verify user details (simple lookup by email or phone)
+router.post('/api/users/verify', async (req, res) => {
+  try {
+    const { email, phone } = req.body || {};
+
+    if (!email && !phone) {
+      return res.status(400).json({ success: false, error: 'Provide email or phone to verify' });
+    }
+
+    const query = {};
+    if (email) query.email = String(email).toLowerCase();
+    if (phone) query.phone = String(phone);
+
+    const user = await User.findOne(query).lean();
+
+    if (!user) {
+      return res.json({ success: false, verified: false, message: 'User not found' });
+    }
+
+    return res.json({ success: true, verified: true, user });
+  } catch (err) {
+    console.error('User verify error', err);
+    res.status(500).json({ success: false, error: 'Failed to verify user' });
+  }
+});
+
+// Receive smart-scan verification and persist
+router.post('/api/smart-scan', async (req, res) => {
+  try {
+    const { barcode, productData, expiryDate, qualityChecks, verifiedBy } = req.body || {};
+
+    const v = new Verification({
+      barcode,
+      productData,
+      expiryDate: expiryDate ? new Date(expiryDate) : undefined,
+      qualityChecks: qualityChecks || {},
+      verifiedBy: verifiedBy || {}
+    });
+
+    await v.save();
+
+    res.json({ success: true, verification: v });
+  } catch (err) {
+    console.error('Smart-scan save error', err);
+    res.status(500).json({ success: false, error: 'Failed to save verification' });
   }
 });
 

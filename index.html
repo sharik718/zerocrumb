@@ -8,15 +8,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
+        <!-- No redirect: index should open first. Scanner is accessible via top nav -->
     <nav class="topbar">
         <a class="brand" href="index.html">ZeroCrumb</a>
         <div class="nav-links">
             <a href="smart-redistribution.html">Smart Redistribution</a>
+            <a href="smart-discount.html">Smart Discount</a>
             <a href="community-fridge.html">Community Fridge</a>
             <a href="ai-prediction.html">AI Prediction</a>
+            <a href="smart-scanner.html">Smart Scanner</a>
             <a href="impact-dashboard.html">Impact</a>
             <a href="challenges.html">Challenges</a>
             <a href="admin.html">Admin</a>
+        </div>
+        <div style="margin-left:12px">
+            <a href="smart-scanner.html" style="background:#16a34a;color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;box-shadow:0 4px 14px rgba(16,185,129,0.15);">Open Scanner</a>
         </div>
     </nav>
     <div class="login-container">
@@ -44,13 +50,16 @@
                 </div>
                 
                 <button type="submit" class="login-btn">Start Rescuing</button>
-                
+                Designed by Team NoorForge
                 <div class="divider"><span>OR</span></div>
                 
                 <button type="button" class="google-btn">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Logo.svg" alt="Google" width="18">
-                    Continue with Google
-                </button>
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo">
+    Continue with Google
+</button>
+                <div style="margin-top:14px">
+                    <a href="smart-scanner.html" class="login-btn" style="display:inline-block;text-align:center;">Open Smart Scanner</a>
+                </div>
             </form>
         </div>
     </div>

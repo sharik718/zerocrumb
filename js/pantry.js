@@ -17,12 +17,66 @@ function initPantryDashboard() {
     bindPantryForm();
     renderRecipeList('#recipe-suggestions', getPantryItems().map(item => item.name));
     checkExpiringNotifications();
+    bindReminderControls();
+    // periodic check every 10 minutes while page is open
+    setInterval(checkExpiringNotifications, 10 * 60 * 1000);
 }
 
 function bindPantryForm() {
     const addButton = document.querySelector('#pantry button[onclick="addItem()"]');
     if (!addButton) return;
     addButton.addEventListener('click', addItem);
+}
+
+function bindReminderControls() {
+    const sel = document.getElementById('reminder-days');
+    const btn = document.getElementById('enable-notifications');
+    if (sel) {
+        sel.value = getReminderDays().toString();
+        sel.addEventListener('change', (e) => {
+            setReminderDays(parseInt(e.target.value, 10));
+            notify(`Notification preference saved: ${e.target.value} day(s) before expiry.`);
+        });
+    }
+    if (btn) {
+        btn.addEventListener('click', async () => {
+            const granted = await requestNotificationPermission();
+            if (granted) notify('Browser notifications enabled. You will receive expiry alerts.');
+            else notify('Notifications not enabled — please allow notifications in your browser.');
+        });
+    }
+}
+
+function getReminderDays() {
+    const v = parseInt(localStorage.getItem('reminderDays') || '3', 10);
+    return isNaN(v) ? 3 : v;
+}
+
+function setReminderDays(n) {
+    localStorage.setItem('reminderDays', String(n));
+}
+
+async function requestNotificationPermission() {
+    if (!('Notification' in window)) return false;
+    try {
+        const p = await Notification.requestPermission();
+        return p === 'granted';
+    } catch (e) {
+        return false;
+    }
+}
+
+function sendBrowserNotification(title, body) {
+    if (!('Notification' in window)) return false;
+    if (Notification.permission !== 'granted') return false;
+    try {
+        const n = new Notification(title, { body, badge: undefined });
+        n.onclick = () => window.focus();
+        return true;
+    } catch (e) {
+        console.warn('Notification failed', e);
+        return false;
+    }
 }
 
 function addItem() {
@@ -151,11 +205,19 @@ function updateDashboardStats() {
 
 function checkExpiringNotifications() {
     const items = getPantryItems();
+    const daysBefore = getReminderDays();
     const urgent = items.filter(item => {
         const daysLeft = getDaysUntilExpiry(item.expiry);
-        return daysLeft >= 0 && daysLeft <= 2;
+        return daysLeft >= 0 && daysLeft <= daysBefore;
     });
     if (urgent.length) {
-        notify(`Warning: ${urgent.length} item${urgent.length === 1 ? '' : 's'} expiring soon.`);
+        const title = 'Expiry alert — ZeroCrumb';
+        const names = urgent.map(i => `${i.name} (${getDaysUntilExpiry(i.expiry)}d)`).join(', ');
+        const body = `${urgent.length} item${urgent.length === 1 ? '' : 's'} expiring within ${daysBefore} day(s): ${names}`;
+        // try browser notification first
+        const pushed = sendBrowserNotification(title, body);
+        // always show in-app banner so user sees it in case notifications are blocked
+        notify(`Warning: ${urgent.length} item${urgent.length === 1 ? '' : 's'} expiring within ${daysBefore} day(s).`);
+        if (pushed) console.log('Expiry notification sent via Web Notification.');
     }
 }

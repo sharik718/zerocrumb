@@ -279,6 +279,37 @@
     grid-column: 1 / -1;
 }
 
+/* Add Product Form */
+.add-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 900px;
+    margin-top: 12px;
+}
+.add-product-form .form-row {
+    display: flex;
+    gap: 10px;
+}
+.add-product-form input,
+.add-product-form select,
+.add-product-form textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.12);
+    flex: 1;
+}
+.add-product-form textarea { min-height: 60px; }
+.add-product-form button {
+    align-self: flex-start;
+    padding: 10px 16px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
 .loading-spinner::after {
     content: "";
     animation: spin 1s linear infinite;

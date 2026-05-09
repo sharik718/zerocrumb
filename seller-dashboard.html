@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seller Dashboard — ZeroCrumb</title>
+  <link rel="stylesheet" href="smart-discount.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="topbar"><a class="brand" href="index.html">ZeroCrumb</a><div class="nav-links"><a href="smart-discount.html">Marketplace</a><a href="seller-dashboard.html" class="active">Seller Dashboard</a></div></nav>
+  <main class="container">
+    <div class="card">
+      <h2>Seller Dashboard</h2>
+      <p class="muted">Add and manage your near-expiry products. Select your seller type and set discounted price.</p>
+      <div class="controls">
+        <input id="seller-id" placeholder="Your Seller ID (email or shop id)" />
+        <input id="seller-name" placeholder="Seller Name" />
+        <select id="seller-type"><option value="shopkeeper">Shopkeeper</option><option value="wholesaler">Wholesaler</option><option value="supermarket">Supermarket</option><option value="cbs">CBS Store</option><option value="vendor">Vendor</option></select>
+        <button id="connect-btn" class="primary">Load My Listings</button>
+      </div>
+      <hr />
+      <div id="seller-form" class="card">
+        <h3>Create Product</h3>
+        <label>Product Name <input id="p-name"></label>
+        <label>Category <select id="p-category"><option>grocery</option><option>ghee</option><option>butter</option><option>dal</option><option>bakery</option><option>prepared</option></select></label>
+        <label>Original Price <input id="p-op" type="number"></label>
+        <label>Discounted Price <input id="p-dp" type="number"></label>
+        <label>Discount % <input id="p-discount" type="number" min="0" max="100"></label>
+        <label>Expiry Date <input id="p-exp" type="date"></label>
+        <label>Quantity <input id="p-qty" type="number" value="1"></label>
+        <label>Pickup Location <input id="p-loc" placeholder="Address or area"></label>
+        <label>Image URL <input id="p-img" placeholder="https://..."></label>
+        <div style="margin-top:8px"><button id="create-product" class="primary">Create Product</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Your Listings</h3>
+        <div id="my-listings" class="list"></div>
+      </div>
+    </div>
+  </main>
+  <script src="js/seller-dashboard.js"></script>
+</body>
+</html>

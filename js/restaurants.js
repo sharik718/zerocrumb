@@ -44,6 +44,71 @@ async function initRestaurantsPage(){
     showUser(lat,lng);
     await loadNearbyRestaurants(lat,lng);
   }
+
+  // wire demo "Find restaurants near me" button
+  const findBtn = document.getElementById('find-restaurants-btn');
+  if (findBtn) findBtn.addEventListener('click', async ()=>{
+    if (navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(async pos=>{
+        const lat=pos.coords.latitude, lng=pos.coords.longitude;
+        showUser(lat,lng);
+        await loadDemoChandigarhRestaurants(lat,lng);
+      }, async ()=>{
+        // fallback to Chandigarh center
+        const lat=30.7333, lng=76.7794;
+        showUser(lat,lng);
+        await loadDemoChandigarhRestaurants(lat,lng);
+      });
+    } else {
+      const lat=30.7333, lng=76.7794;
+      showUser(lat,lng);
+      await loadDemoChandigarhRestaurants(lat,lng);
+    }
+  });
+}
+
+// Demo dataset for Chandigarh restaurants
+const demoChandigarh = [
+  { id: 1001, name: 'Indian Coffee House', lat: 30.7345, lon: 76.7860, address: 'Sector 17, Chandigarh', cuisine: 'Cafe', discount: 30, originalPrice: 200 },
+  { id: 1002, name: 'Black Lotus Bistro', lat: 30.7358, lon: 76.7801, address: 'Sector 35, Chandigarh', cuisine: 'Indian', discount: 40, originalPrice: 350 },
+  { id: 1003, name: 'Swagath Sweets', lat: 30.7370, lon: 76.7770, address: 'Sector 22, Chandigarh', cuisine: 'Bakery', discount: 25, originalPrice: 120 },
+  { id: 1004, name: 'Café 17', lat: 30.7300, lon: 76.7805, address: 'Sector 17 Market', cuisine: 'Cafe', discount: 35, originalPrice: 180 },
+  { id: 1005, name: 'Sector 17 Dhaba', lat: 30.7340, lon: 76.7780, address: 'Near Sector 17', cuisine: 'Indian', discount: 50, originalPrice: 250 }
+];
+
+function haversineKm(lat1,lon1,lat2,lon2){
+  const toRad = v=> v * Math.PI / 180;
+  const R = 6371; // km
+  const dLat = toRad(lat2-lat1);
+  const dLon = toRad(lon2-lon1);
+  const a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)*Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
+}
+
+async function loadDemoChandigarhRestaurants(userLat,userLon){
+  const listEl = document.getElementById('restaurant-list');
+  if (listEl) listEl.innerHTML = '<div class="loading">Loading demo restaurants…</div>';
+  try{
+    const items = demoChandigarh.map(it=>{
+      const distance = haversineKm(userLat,userLon,it.lat,it.lon);
+      return Object.assign({}, it, { distance });
+    }).sort((a,b)=>a.distance-b.distance);
+
+    // render list
+    listEl.innerHTML = items.map(it=>`<div class="restaurant-card" data-id="${it.id}"><strong>${it.name}</strong><div class="muted">${it.address||''}</div><div class="muted">${it.distance?it.distance.toFixed(2)+' km':''}</div><div>Discount ${it.discount}% • Avg. ₹${it.originalPrice}</div><div><button class="primary" onclick="orderSurplus(${it.id})">Order Surplus</button> <button class="secondary" onclick="focusRestaurant(${it.lat},${it.lon})">Navigate</button></div></div>`).join('');
+
+    // markers
+    items.forEach(it=>{
+      const m = L.marker([it.lat,it.lon]).addTo(window.restMap).bindPopup(`<b>${it.name}</b><br>${it.address||''}<br>Discount ${it.discount}%`);
+      m.on('click', ()=> drawRoute(it.lat, it.lon));
+    });
+
+    // update stats
+    const discountCount = items.reduce((s,i)=> s + (i.discount?1:0), 0);
+    document.getElementById('restaurant-count').textContent = items.length;
+    document.getElementById('discount-count').textContent = discountCount;
+  }catch(e){ console.error(e); if (listEl) listEl.innerHTML = '<div class="empty-state">Failed to load demo</div>'; }
 }
 
 async function loadNearbyRestaurants(lat,lng){

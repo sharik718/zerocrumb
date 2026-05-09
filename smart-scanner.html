@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Scanner</title>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+
+    body{
+      font-family: Arial;
+      background:#f4f4f4;
+      padding:20px;
+    }
+
+    h1{
+      color:green;
+      text-align:center;
+    }
+
+    #reader{
+      width:400px;
+      margin:auto;
+      margin-top:20px;
+    }
+
+    .result{
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-top:20px;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .safe{
+      color:green;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .expired{
+      color:red;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .warning{
+      color:orange;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<h1>📷 ZeroCrumb Smart Scanner</h1>
+
+<div id="reader"></div>
+
+<div class="result">
+
+  <h2>Scan Result</h2>
+
+  <p id="barcode">Waiting for scan...</p>
+
+  <p id="product"></p>
+
+  <p id="status"></p>
+
+</div>
+
+<script>
+// Simple in-memory sample products (fallback)
+const products = {
+  "8901234567890": { name: "Milk Packet", expiry: "2026-05-20" },
+  "1234567890123": { name: "Bread Packet", expiry: "2026-05-09" },
+  "9876543210000": { name: "Chocolate Cake", expiry: "2026-05-15" }
+}
+
+const $barcode = document.getElementById('barcode')
+const $product = document.getElementById('product')
+const $status = document.getElementById('status')
+const $startBtn = document.createElement('button')
+const $stopBtn = document.createElement('button')
+let html5QrScanner = null
+let cameraIdInUse = null
+
+function renderResultText(code, name, expiry, extra){
+  $barcode.innerText = `Barcode: ${code}`
+  $product.innerText = name ? `Product: ${name}` : 'Unknown Product'
+  if(expiry){
+    const today = new Date();
+    const ex = new Date(expiry);
+    const days = Math.ceil((ex - today)/(1000*60*60*24))
+    if(days < 0) $status.innerHTML = "<span class='expired'>❌ Product Expired</span>"
+    else if(days <= 3) $status.innerHTML = "<span class='warning'>⚠ Near Expiry</span>"
+    else $status.innerHTML = "<span class='safe'>✅ Safe To Consume</span>"
+  } else {
+    $status.innerHTML = extra ? `<span class='warning'>⚠ ${extra}</span>` : "<span class='warning'>⚠ Product Not Found</span>"
+  }
+}
+
+async function lookupProduct(code){
+  // Check local fallback map first
+  if(products[code]){
+    const p = products[code]
+    renderResultText(code, p.name, p.expiry, null)
+    return
+  }
+
+  // Try backend API if available
+  try{
+    const resp = await fetch(`/api/products/${encodeURIComponent(code)}`)
+    if(resp.ok){
+      const data = await resp.json()
+      if(data && data.product){
+        renderResultText(code, data.product.name || data.product.title, data.product.expiryDate || data.product.expiry || null, null)
+        return
+      }
+    }
+  }catch(e){ console.warn('Backend lookup failed', e) }
+
+  // Try OpenFoodFacts as a last resort
+  try{
+    const off = await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json`)
+    if(off.ok){
+      const j = await off.json()
+      if(j && j.status === 1 && j.product){
+        const name = j.product.product_name || j.product.generic_name || null
+        const expiry = j.product.expiration_date || null
+        renderResultText(code, name, expiry, null)
+        return
+      }
+    }
+  }catch(e){ console.warn('OpenFoodFacts lookup failed', e) }
+
+  // Not found
+  renderResultText(code, null, null, 'Product not found')
+}
+
+function onScanSuccess(decodedText, decodedResult){
+  console.log('Scan success', decodedText, decodedResult)
+  lookupProduct(decodedText)
+}
+
+function onScanError(errorMessage){
+  // per-frame error; ignore or log
+  // console.debug('Scan error', errorMessage)
+}
+
+async function startScanner(){
+  if(html5QrScanner) return
+  try{
+    const Html5QrcodeClass = window.Html5Qrcode
+    if(!Html5QrcodeClass) throw new Error('html5-qrcode library not loaded')
+
+    const cameras = await Html5Qrcode.getCameras()
+    cameraIdInUse = (cameras && cameras[0] && cameras[0].id) || null
+
+    html5QrScanner = new Html5Qrcode('reader')
+
+    // attempt to support common barcode formats in addition to QR
+    const formats = (window.Html5QrcodeSupportedFormats) ? [
+      Html5QrcodeSupportedFormats.EAN_13,
+      Html5QrcodeSupportedFormats.UPC_A,
+      Html5QrcodeSupportedFormats.UPC_E,
+      Html5QrcodeSupportedFormats.CODE_128,
+      Html5QrcodeSupportedFormats.CODE_39,
+      Html5QrcodeSupportedFormats.QR_CODE
+    ] : null
+
+    const config = { fps: 10, qrbox: 250 }
+    if(formats) config.formatsToSupport = formats
+
+    await html5QrScanner.start(cameraIdInUse, config, onScanSuccess, onScanError)
+
+    $startBtn.disabled = true
+    $stopBtn.disabled = false
+  }catch(e){
+    console.error('Failed to start scanner', e)
+    alert('Camera/scanner failed to start. Check permissions or try again.')
+  }
+}
+
+async function stopScanner(){
+  if(!html5QrScanner) return
+  try{
+    await html5QrScanner.stop()
+    await html5QrScanner.clear()
+  }catch(e){ console.warn('Stop scanner error', e) }
+  html5QrScanner = null
+  $startBtn.disabled = false
+  $stopBtn.disabled = true
+}
+
+// Create start/stop UI controls
+$startBtn.innerText = 'Start Camera'
+$startBtn.style.margin = '10px'
+$stopBtn.innerText = 'Stop Camera'
+$stopBtn.style.margin = '10px'
+$stopBtn.disabled = true
+$startBtn.onclick = startScanner
+$stopBtn.onclick = stopScanner
+document.body.insertBefore($startBtn, document.querySelector('.result'))
+document.body.insertBefore($stopBtn, document.querySelector('.result'))
+
+// Also allow manual barcode input
+const inputWrapper = document.createElement('div')
+inputWrapper.style.marginTop = '10px'
+inputWrapper.innerHTML = '<input id="manualBarcode" placeholder="Enter barcode manually" style="padding:8px;border-radius:6px;border:1px solid #ddd; width:220px" /> <button id="manualLookup" style="padding:8px;background:#16a34a;color:white;border-radius:6px;border:none;margin-left:6px">Lookup</button>'
+document.body.insertBefore(inputWrapper, document.querySelector('.result'))
+document.getElementById('manualLookup').onclick = ()=>{
+  const v = document.getElementById('manualBarcode').value.trim()
+  if(v) lookupProduct(v)
+}
+
+</script>
+
+</body>
+</html>

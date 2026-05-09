@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1001,
+    "barcode": "8901234567897",
+    "name": "Sample Milk 1L",
+    "brand": "DairyFresh",
+    "price": 60,
+    "stock": 12,
+    "expiryDate": "2026-06-01",
+    "image": "/assets/sample-milk.jpg",
+    "createdAt": "2026-05-01T00:00:00.000Z"
+  }
+]

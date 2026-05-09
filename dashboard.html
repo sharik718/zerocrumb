@@ -26,7 +26,7 @@
             <li><a href="#recipes">🥗 Recipes</a></li>
             <li><a href="ngo.html">🏢 NGOs</a></li>
             <li><a href="restaurants.html">🍽️ Restaurants</a></li>
-            <li><a href="marketplace.html">🔥 Marketplace</a></li>
+            <li><a href="#marketplace">🔥 Marketplace</a></li>
             <li><a href="logistics.html">📦 Logistics</a></li>
             <li><a href="donations.html">🤝 Donations</a></li>
         </ul>
@@ -170,15 +170,13 @@
 
                     <p>
                         AI-driven recipe suggestions to use leftover ingredients
-                        from any source—households, restaurants, or surplus inventory.
+                        from any source.
                     </p>
                 </div>
 
             </div>
 
             <div class="section-grid">
-
-                <!-- AI CHAT -->
 
                 <div class="card ai-container">
 
@@ -187,9 +185,7 @@
                     <div id="chat-box" class="chat-box">
 
                         <div class="bot-msg">
-                            👋 Hi! I'm NutriBot.
-                            Type the ingredients you have,
-                            and I'll suggest a zero-waste recipe!
+                            👋 Hi! Type ingredients and get recipe ideas.
                         </div>
 
                     </div>
@@ -210,32 +206,15 @@
 
                 </div>
 
-                <!-- RECIPE SUGGESTIONS -->
-
                 <div class="card suggestions-card">
 
                     <h3>Leftover Recipe Ideas</h3>
 
                     <p>
-                        Use what you already have to reduce waste
-                        and cook smarter.
+                        Use what you already have to reduce waste.
                     </p>
 
-                    <div class="leftover-suggestions">
-
-                        <button
-                            class="secondary-btn"
-                            onclick="suggestRecipesFromPantry()"
-                        >
-                            Show Pantry Recipes
-                        </button>
-
-                        <ul
-                            id="recipe-suggestions"
-                            class="suggestions-list"
-                        ></ul>
-
-                    </div>
+                    <ul id="recipe-suggestions" class="suggestions-list"></ul>
 
                 </div>
 
@@ -254,17 +233,41 @@
 
                     <p>
                         Restaurants and supermarkets list surplus stock at discounts.
-                        Connect buyers directly with sellers to reduce waste and create value.
                     </p>
                 </div>
 
             </div>
+
+            <!-- MAP CARD -->
 
             <div class="card map-card">
 
                 <h3>Nearby Surplus Food Spots</h3>
 
                 <div id="map" class="map-frame"></div>
+
+            </div>
+
+            <!-- SMART SCANNER CARD -->
+
+            <div class="card scanner-card">
+
+                <h3>📷 Smart Scanner</h3>
+
+                <p>
+                    Verify edible products before purchase.
+                    Scan barcode to check expiry and authenticity.
+                </p>
+
+                <a href="smart-scanner.html" target="_blank">
+
+                    <button class="scanner-btn">
+
+                        Open Smart Scanner
+
+                    </button>
+
+                </a>
 
             </div>
 
@@ -280,37 +283,8 @@
                     <h2>🤝 Donation & Logistics</h2>
 
                     <p>
-                        Connect surplus food from all sources with NGOs,
-                        communities, and those in need.
+                        Connect surplus food with NGOs and communities.
                     </p>
-                </div>
-
-            </div>
-
-            <div class="section-grid">
-
-                <div class="card donation-card">
-
-                    <h3>NGO Donation Points</h3>
-
-                    <ul class="donation-list">
-                        <li>Green NGO - Free pickup available</li>
-                        <li>Food Bank - Drop-off accepted</li>
-                        <li>City Shelter - Priority for urgent surplus</li>
-                    </ul>
-
-                </div>
-
-                <div class="card logistics-card">
-
-                    <h3>Buyer-Pays Delivery Model</h3>
-
-                    <ul class="logistics-list">
-                        <li>70% off surplus price</li>
-                        <li>$2.99 delivery fee paid by buyer</li>
-                        <li>Pickup and drop-off coordination included</li>
-                    </ul>
-
                 </div>
 
             </div>
@@ -323,169 +297,77 @@
 
 <!-- JS FILES -->
 
-<script src="js/storage.js"></script>
-<script src="js/recipes.js"></script>
-<script src="js/pantry.js"></script>
-<script src="js/donations.js"></script>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-    function initMap() {
+function initMap() {
 
-        const map = L.map('map').setView([28.6139, 77.2090], 13);
+    const map = L.map('map').setView([28.6139, 77.2090], 13);
 
-        L.tileLayer(
-            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-        ).addTo(map);
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+    ).addTo(map);
 
-        const markers = [
+    const markers = [
 
-            {
-                coords: [28.62, 77.21],
-                title: 'Grand Hotel',
-                description: 'Donation hub'
-            },
+        {
+            coords: [28.62, 77.21],
+            title: 'Grand Hotel',
+            description: 'Donation hub'
+        },
 
-            {
-                coords: [28.61, 77.22],
-                title: 'Fresh Mart',
-                description: '70% off vegetables'
-            },
+        {
+            coords: [28.61, 77.22],
+            title: 'Fresh Mart',
+            description: '70% off vegetables'
+        }
 
-            {
-                coords: [28.63, 77.20],
-                title: 'Green NGO',
-                description: 'Donation point'
-            },
+    ];
 
-            {
-                coords: [28.60, 77.23],
-                title: 'City Bakery',
-                description: '60% off surplus bread'
-            }
-        ];
+    markers.forEach(item => {
 
-        markers.forEach(item => {
-
-            L.marker(item.coords)
-                .addTo(map)
-                .bindPopup(
-                    `<b>${item.title}</b><br>${item.description}`
-                );
-
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-
-        initPantryDashboard();
-
-        initDonationSummary();
-
-        initMap();
-
-        renderRecipeList(
-            '#recipe-suggestions',
-            getPantryItems().map(item => item.name)
-        );
-
-        updateDashboardStats();
-
-        animateCounters();
+        L.marker(item.coords)
+            .addTo(map)
+            .bindPopup(
+                `<b>${item.title}</b><br>${item.description}`
+            );
 
     });
+}
 
-    function suggestRecipesFromPantry() {
+document.addEventListener('DOMContentLoaded', () => {
 
-        renderRecipeList(
-            '#recipe-suggestions',
-            getPantryItems().map(item => item.name)
-        );
-    }
+    initMap();
 
-    function animateCounters() {
+});
 
-        document.querySelectorAll('.counter .number')
-            .forEach(counter => {
+async function sendMessage() {
 
-                const target =
-                    +counter.getAttribute('data-target');
+    const input = document.getElementById('ai-input');
 
-                let current = 0;
+    const chatBox = document.getElementById('chat-box');
 
-                const step = Math.ceil(target / 80);
+    const userText = input.value.trim();
 
-                const interval = setInterval(() => {
+    if (!userText) return;
 
-                    current += step;
+    chatBox.innerHTML += `
+        <div class="user-msg">
+            ${userText}
+        </div>
+    `;
 
-                    if (current >= target) {
+    input.value = "";
 
-                        counter.textContent = target;
+    chatBox.scrollTop = chatBox.scrollHeight;
 
-                        clearInterval(interval);
-
-                    } else {
-
-                        counter.textContent = current;
-                    }
-
-                }, 20);
-            });
-    }
-
-    async function sendMessage() {
-
-        const input = document.getElementById('ai-input');
-
-        const chatBox = document.getElementById('chat-box');
-
-        const userText = input.value.trim();
-
-        if (!userText) return;
-
-        chatBox.innerHTML += `
-            <div class="user-msg">
-                ${userText}
-            </div>
-        `;
-
-        input.value = "";
-
-        chatBox.scrollTop = chatBox.scrollHeight;
-
-        try {
-
-            const origin = (typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol !== 'file:') ? window.location.origin : 'http://localhost:5000';
-            const response = await fetch(`${origin}/chat`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: userText })
-            });
-
-            const data = await response.json();
-
-            chatBox.innerHTML += `
-                <div class="bot-msg">
-                    ${data.reply}
-                </div>
-            `;
-
-            chatBox.scrollTop = chatBox.scrollHeight;
-
-        } catch (error) {
-
-            console.log(error);
-
-            chatBox.innerHTML += `
-                <div class="bot-msg">
-                    AI server error.
-                </div>
-            `;
-        }
-    }
+    chatBox.innerHTML += `
+        <div class="bot-msg">
+            Try making a sandwich or omelette using your leftovers.
+        </div>
+    `;
+}
 
 </script>
 

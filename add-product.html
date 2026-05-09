@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Product — Scan & Upload</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Add Product (Scan Barcode)</h1>
+
+    <section id="scanner-section">
+      <div id="scanner" style="width:100%;max-width:640px;height:360px;border:1px solid #ddd;background:#000"></div>
+      <div style="margin-top:8px;">
+        <button id="btn-start-scan">Start Camera Scan</button>
+        <button id="btn-stop-scan" disabled>Stop Scan</button>
+      </div>
+      <p id="scan-info" style="color:green"></p>
+    </section>
+
+    <section style="margin-top:16px; max-width:700px;">
+      <h2>Product Details</h2>
+      <label>Barcode / GTIN</label>
+      <input id="barcode" type="text" placeholder="Scan or enter barcode" />
+
+      <label>Product Name</label>
+      <input id="product-name" type="text" />
+
+      <label>Original Price</label>
+      <input id="original-price" type="number" />
+
+      <label>Quantity</label>
+      <input id="quantity" type="number" value="1" />
+
+      <label>Expiry (datetime)</label>
+      <input id="expiry" type="datetime-local" />
+
+      <label>Description</label>
+      <textarea id="description"></textarea>
+    </section>
+
+    <section style="margin-top:16px; max-width:700px;">
+      <h2>Verify User</h2>
+      <p>Provide either email or phone to verify the uploader.</p>
+      <label>Name</label>
+      <input id="user-name" type="text" />
+      <label>Email</label>
+      <input id="user-email" type="email" />
+      <label>Phone</label>
+      <input id="user-phone" type="tel" />
+      <div style="margin-top:8px;">
+        <button id="btn-verify">Verify User</button>
+        <span id="verify-status" style="margin-left:8px"></span>
+      </div>
+    </section>
+
+    <section style="margin-top:16px; max-width:700px;">
+      <button id="btn-upload" disabled>Upload Product</button>
+      <p id="upload-result" style="margin-top:8px"></p>
+    </section>
+
+    <p style="margin-top:24px"><a href="marketplace.html">Back to marketplace</a></p>
+  </main>
+
+  <!-- QuaggaJS for barcode scanning -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+  <script src="js/add-product.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --brand: #10b981;
+}
+
+body { @apply bg-white text-gray-800 antialiased; }
+.glass { @apply bg-white/60 backdrop-blur-md rounded-lg shadow-md }

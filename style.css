@@ -25,7 +25,27 @@ body { background: #e8f5e9; height: 100vh; display: flex; align-items: center; j
 .divider { text-align: center; margin: 20px 0; border-bottom: 1px solid #eee; line-height: 0.1em; }
 .divider span { background: #fff; padding: 0 10px; color: #999; }
 
-.google-btn { width: 100%; padding: 10px; background: white; border: 1px solid #ddd; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.google-btn{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: #444;
+}
+
+.google-btn img{
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
 
 /* Simple Animations */
 .slide-up { animation: fadeInUp 0.8s ease forwards; }
